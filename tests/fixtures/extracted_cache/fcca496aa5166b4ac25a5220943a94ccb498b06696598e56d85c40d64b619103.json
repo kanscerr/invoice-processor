@@ -1,0 +1,42 @@
+{
+  "invoice_number": "INV-INI-2026-901",
+  "invoice_date": "2026-08-08",
+  "due_date": null,
+  "vendor": {
+    "name": "Initech Solutions Pvt",
+    "tax_id": "AAACI3456E",
+    "address": null,
+    "bank_account": "AXIS0002345 / 91201800223456"
+  },
+  "currency": "INR",
+  "po_references": [
+    "PO-20001"
+  ],
+  "line_items": [
+    {
+      "description": "Software consulting - August 2026",
+      "quantity": 1,
+      "unit_price": 15000.0,
+      "line_total": 15000.0,
+      "tax_amount": null
+    }
+  ],
+  "subtotal": 15000.0,
+  "tax_total": 0.0,
+  "grand_total": 15000.0,
+  "payment_terms": null,
+  "source_quotes": {
+    "invoice_date": "2026-08-08",
+    "grand_total": "INR 15,000.00",
+    "subtotal": "INR 15,000.00",
+    "tax_total": "INR 0.00",
+    "vendor.name": "Initech Solutions Pvt",
+    "invoice_number": "INV-INI-2026-901"
+  },
+  "field_confidence": {
+    "invoice_number": "HIGH",
+    "invoice_date": "HIGH",
+    "grand_total": "HIGH",
+    "vendor.name": "HIGH"
+  }
+}

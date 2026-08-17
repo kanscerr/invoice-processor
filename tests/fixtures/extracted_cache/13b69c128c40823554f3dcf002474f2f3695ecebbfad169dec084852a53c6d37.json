@@ -1,0 +1,42 @@
+{
+  "invoice_number": "INV-XYZ-2026-001",
+  "invoice_date": "2026-08-25",
+  "due_date": null,
+  "vendor": {
+    "name": "XYZ Traders Pvt Ltd",
+    "tax_id": "ZZZZZ9999Z",
+    "address": null,
+    "bank_account": null
+  },
+  "currency": "INR",
+  "po_references": [
+    "PO-XYZ-001"
+  ],
+  "line_items": [
+    {
+      "description": "Consulting services",
+      "quantity": 1,
+      "unit_price": 10000.0,
+      "line_total": 10000.0,
+      "tax_amount": null
+    }
+  ],
+  "subtotal": 10000.0,
+  "tax_total": 0.0,
+  "grand_total": 10000.0,
+  "payment_terms": null,
+  "source_quotes": {
+    "invoice_date": "2026-08-25",
+    "grand_total": "INR 10,000.00",
+    "subtotal": "INR 10,000.00",
+    "tax_total": "INR 0.00",
+    "vendor.name": "XYZ Traders Pvt Ltd",
+    "invoice_number": "INV-XYZ-2026-001"
+  },
+  "field_confidence": {
+    "invoice_number": "HIGH",
+    "invoice_date": "HIGH",
+    "grand_total": "HIGH",
+    "vendor.name": "HIGH"
+  }
+}

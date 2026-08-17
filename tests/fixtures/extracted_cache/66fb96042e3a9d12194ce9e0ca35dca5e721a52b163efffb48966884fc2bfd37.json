@@ -1,0 +1,57 @@
+{
+  "invoice_number": "INV-2026-0812",
+  "invoice_date": "2026-08-01",
+  "due_date": null,
+  "vendor": {
+    "name": "Acme Corp Ltd.",
+    "tax_id": "AAACA1234B",
+    "address": "42 Innovation Drive, Bengaluru 560001",
+    "bank_account": "HDFC0001234 / 50100234567890"
+  },
+  "currency": "INR",
+  "po_references": [
+    "PO-10001"
+  ],
+  "line_items": [
+    {
+      "description": "Wireless mechanical keyboard",
+      "quantity": 5.0,
+      "unit_price": 6000.0,
+      "line_total": 30000.0,
+      "tax_amount": 0.0
+    },
+    {
+      "description": "USB-C hub, 7-port",
+      "quantity": 10.0,
+      "unit_price": 2000.0,
+      "line_total": 20000.0,
+      "tax_amount": 0.0
+    },
+    {
+      "description": "Shipping and handling",
+      "quantity": 1.0,
+      "unit_price": 5000.0,
+      "line_total": 5000.0,
+      "tax_amount": 0.0
+    }
+  ],
+  "subtotal": 55000.0,
+  "tax_total": 0.0,
+  "grand_total": 55000.0,
+  "payment_terms": null,
+  "source_quotes": {
+    "invoice_number": "Invoice #: INV-2026-0812",
+    "invoice_date": "Invoice Date: 2026-08-01",
+    "grand_total": "Grand Total: INR 55,000.00",
+    "subtotal": "Subtotal: INR 55,000.00",
+    "tax_total": "Tax: INR 0.00",
+    "vendor.bank_account": "Payment instructions: HDFC0001234 / 50100234567890"
+  },
+  "field_confidence": {
+    "invoice_number": "HIGH",
+    "invoice_date": "HIGH",
+    "grand_total": "HIGH",
+    "vendor.name": "HIGH",
+    "vendor.bank_account": "HIGH"
+  }
+}

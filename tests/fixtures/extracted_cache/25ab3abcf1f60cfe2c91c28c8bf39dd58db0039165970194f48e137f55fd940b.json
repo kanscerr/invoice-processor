@@ -1,0 +1,56 @@
+{
+  "invoice_number": "INV-GLX-2026-338",
+  "invoice_date": "2026-08-05",
+  "due_date": null,
+  "vendor": {
+    "name": "Globex Inc",
+    "tax_id": "AAACG5678C",
+    "address": null,
+    "bank_account": "ICIC0000456 / 00120100999123"
+  },
+  "currency": "INR",
+  "po_references": [
+    "PO-10002"
+  ],
+  "line_items": [
+    {
+      "description": "Office chair, ergonomic",
+      "quantity": 4,
+      "unit_price": 8000.0,
+      "line_total": 32000.0,
+      "tax_amount": null
+    },
+    {
+      "description": "Desk lamp",
+      "quantity": 8,
+      "unit_price": 1050.0,
+      "line_total": 8400.0,
+      "tax_amount": null
+    },
+    {
+      "description": "Delivery",
+      "quantity": 1,
+      "unit_price": 0.0,
+      "line_total": 0.0,
+      "tax_amount": null
+    }
+  ],
+  "subtotal": 40400.0,
+  "tax_total": 0.0,
+  "grand_total": 40400.0,
+  "payment_terms": null,
+  "source_quotes": {
+    "invoice_date": "2026-08-05",
+    "grand_total": "INR 40,400.00",
+    "subtotal": "INR 40,400.00",
+    "tax_total": "INR 0.00",
+    "vendor.name": "Globex Inc",
+    "invoice_number": "INV-GLX-2026-338"
+  },
+  "field_confidence": {
+    "invoice_number": "HIGH",
+    "invoice_date": "HIGH",
+    "grand_total": "HIGH",
+    "vendor.name": "HIGH"
+  }
+}

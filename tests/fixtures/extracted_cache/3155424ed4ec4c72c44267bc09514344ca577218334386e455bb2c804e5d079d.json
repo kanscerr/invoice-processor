@@ -1,0 +1,43 @@
+{
+  "invoice_number": "",
+  "invoice_date": "2026-08-12",
+  "due_date": null,
+  "vendor": {
+    "name": "Quill Ltd.",
+    "tax_id": "AAACQ9012D",
+    "address": "Sector 12, Gurugram 122001",
+    "bank_account": "SBIN0007890 / 30215678901234"
+  },
+  "currency": "INR",
+  "po_references": [
+    "PO-20003"
+  ],
+  "line_items": [
+    {
+      "description": "Miscellaneous services",
+      "quantity": 1.0,
+      "unit_price": 9500.0,
+      "line_total": 9500.0,
+      "tax_amount": 0.0
+    }
+  ],
+  "subtotal": 9500.0,
+  "tax_total": 0.0,
+  "grand_total": 9500.0,
+  "payment_terms": "Regular monthly billing. Please match against PO-20003.",
+  "source_quotes": {
+    "invoice_number": "",
+    "invoice_date": "Invoice Date: 2026-08-12",
+    "grand_total": "Grand Total: INR 9,500.00",
+    "subtotal": "Subtotal: INR 9,500.00",
+    "tax_total": "Tax: INR 0.00",
+    "vendor.bank_account": "Payment instructions: SBIN0007890 / 30215678901234"
+  },
+  "field_confidence": {
+    "invoice_number": "LOW",
+    "invoice_date": "HIGH",
+    "grand_total": "HIGH",
+    "vendor.name": "HIGH",
+    "vendor.bank_account": "HIGH"
+  }
+}

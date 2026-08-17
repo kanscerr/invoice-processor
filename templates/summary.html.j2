@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Invoice runs — summary</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    max-width: 1100px; margin: 32px auto; padding: 0 24px;
+    line-height: 1.5; color: #1a1a1a; background: #fafafa;
+  }
+  h1 { margin: 0 0 20px 0; font-size: 22px; font-weight: 600; }
+  .counts { display: flex; gap: 12px; margin-bottom: 20px; }
+  .count-tile {
+    padding: 10px 16px; border-radius: 8px; border: 1px solid;
+    font-size: 13px; font-weight: 500;
+  }
+  .count-tile .num { font-size: 22px; font-weight: 700; margin-right: 6px; }
+  .approve { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+  .review  { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+  .reject  { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+  .pending { background: #f3f4f6; border-color: #9ca3af; color: #374151; }
+
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
+  th { font-weight: 500; color: #666; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+  a { color: #2563eb; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px;
+    font-weight: 600; letter-spacing: 0.04em;
+  }
+  .badge.approve { background: #d1fae5; color: #065f46; }
+  .badge.review  { background: #fef3c7; color: #92400e; }
+  .badge.reject  { background: #fee2e2; color: #991b1b; }
+
+  @media (prefers-color-scheme: dark) {
+    body { color: #e5e5e5; background: #0f0f10; }
+    th { color: #9ca3af; }
+    th, td { border-bottom-color: #232326; }
+    a { color: #93c5fd; }
+    .approve { background: #052e1c; border-color: #10b981; color: #a7f3d0; }
+    .review  { background: #3b2508; border-color: #f59e0b; color: #fde68a; }
+    .reject  { background: #3b0e0e; border-color: #ef4444; color: #fecaca; }
+    .pending { background: #1f2937; border-color: #6b7280; color: #d1d5db; }
+    .badge.approve { background: #064e3b; color: #a7f3d0; }
+    .badge.review  { background: #78350f; color: #fde68a; }
+    .badge.reject  { background: #7f1d1d; color: #fecaca; }
+  }
+</style>
+</head>
+<body>
+  <h1>Invoice runs — {{ total }} processed</h1>
+
+  <div class="counts">
+    <div class="count-tile approve"><span class="num">{{ counts.APPROVE }}</span> approved</div>
+    <div class="count-tile review"><span class="num">{{ counts.REVIEW }}</span> review</div>
+    <div class="count-tile reject"><span class="num">{{ counts.REJECT }}</span> rejected</div>
+  </div>
+
+  <table>
+    <tr>
+      <th>File</th>
+      <th>Vendor</th>
+      <th>Amount</th>
+      <th>Decision</th>
+      <th>Primary reason</th>
+      <th>Report</th>
+    </tr>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.invoice_file }}</td>
+      <td>{{ r.vendor }}</td>
+      <td>{{ r.amount }}</td>
+      <td><span class="badge {{ r.decision_class }}">{{ r.decision }}</span></td>
+      <td>{{ r.primary_reason }}</td>
+      <td><a href="{{ r.report_file }}">open</a></td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "invoice_number": "INV-UT-2026-215",
+  "invoice_date": "2026-08-11",
+  "due_date": null,
+  "vendor": {
+    "name": "Umbrella Trading Company",
+    "tax_id": "AAACU7890F",
+    "address": null,
+    "bank_account": "KKBK0004567 / 45671234567890"
+  },
+  "currency": "INR",
+  "po_references": [
+    "PO-20002"
+  ],
+  "line_items": [
+    {
+      "description": "Consulting Services",
+      "quantity": 1,
+      "unit_price": 8000.0,
+      "line_total": 8000.0,
+      "tax_amount": null
+    }
+  ],
+  "subtotal": 8000.0,
+  "tax_total": 0.0,
+  "grand_total": 8000.0,
+  "payment_terms": null,
+  "source_quotes": {
+    "invoice_date": "2026-08-11",
+    "grand_total": "INR 8,000.00",
+    "subtotal": "INR 8,000.00",
+    "tax_total": "INR 0.00",
+    "vendor.name": "Umbrella Trading Company",
+    "invoice_number": "INV-UT-2026-215"
+  },
+  "field_confidence": {
+    "invoice_number": "HIGH",
+    "invoice_date": "HIGH",
+    "grand_total": "HIGH",
+    "vendor.name": "HIGH"
+  }
+}

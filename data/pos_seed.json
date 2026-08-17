@@ -1,0 +1,172 @@
+{
+  "_note": "PO-11000.remaining_amount reflects two prior split invoices consumed in a real system. In production this is derived from run history; for the demo it's seeded directly so split-3of3 has a realistic state to test against.",
+  "purchase_orders": [
+    {
+      "po_number": "PO-10001",
+      "vendor_id": "V-042",
+      "currency": "INR",
+      "po_amount": 55000,
+      "remaining_amount": 55000,
+      "status": "OPEN",
+      "valid_from": "2026-06-01",
+      "valid_until": "2026-12-31",
+      "line_items": [
+        {"line_id": "L1", "description": "Wireless mechanical keyboard", "quantity_ordered": 5, "quantity_invoiced": 0, "unit_price": 6000, "line_total": 30000},
+        {"line_id": "L2", "description": "USB-C hub, 7-port", "quantity_ordered": 10, "quantity_invoiced": 0, "unit_price": 2000, "line_total": 20000},
+        {"line_id": "L3", "description": "Shipping and handling", "quantity_ordered": 1, "quantity_invoiced": 0, "unit_price": 5000, "line_total": 5000}
+      ]
+    },
+    {
+      "po_number": "PO-10002",
+      "vendor_id": "V-101",
+      "currency": "INR",
+      "po_amount": 40200,
+      "remaining_amount": 40200,
+      "status": "OPEN",
+      "valid_from": "2026-07-01",
+      "valid_until": "2027-01-31",
+      "line_items": [
+        {"line_id": "L1", "description": "Office chair, ergonomic", "quantity_ordered": 4, "quantity_invoiced": 0, "unit_price": 8000, "line_total": 32000},
+        {"line_id": "L2", "description": "Desk lamp", "quantity_ordered": 8, "quantity_invoiced": 0, "unit_price": 1000, "line_total": 8000},
+        {"line_id": "L3", "description": "Delivery", "quantity_ordered": 1, "quantity_invoiced": 0, "unit_price": 200, "line_total": 200}
+      ]
+    },
+    {
+      "po_number": "PO-10003",
+      "vendor_id": "V-101",
+      "currency": "INR",
+      "po_amount": 30000,
+      "remaining_amount": 30000,
+      "status": "OPEN",
+      "valid_from": "2026-07-15",
+      "valid_until": "2027-01-15",
+      "line_items": [
+        {"line_id": "L1", "description": "Marketing campaign services, August", "quantity_ordered": 1, "quantity_invoiced": 0, "unit_price": 25000, "line_total": 25000},
+        {"line_id": "L2", "description": "Design and creative fees", "quantity_ordered": 1, "quantity_invoiced": 0, "unit_price": 5000, "line_total": 5000}
+      ]
+    },
+    {
+      "po_number": "PO-11000",
+      "vendor_id": "V-207",
+      "currency": "INR",
+      "po_amount": 100000,
+      "remaining_amount": 25000,
+      "status": "OPEN",
+      "valid_from": "2026-05-01",
+      "valid_until": "2026-12-31",
+      "line_items": [
+        {"line_id": "L1", "description": "Printing paper, A4, 500 sheets", "quantity_ordered": 100, "quantity_invoiced": 75, "unit_price": 800, "line_total": 80000},
+        {"line_id": "L2", "description": "Ink cartridges, black", "quantity_ordered": 20, "quantity_invoiced": 15, "unit_price": 800, "line_total": 16000},
+        {"line_id": "L3", "description": "Shipping", "quantity_ordered": 1, "quantity_invoiced": 0, "unit_price": 4000, "line_total": 4000}
+      ]
+    },
+    {
+      "po_number": "PO-4821",
+      "vendor_id": "V-042",
+      "currency": "INR",
+      "po_amount": 48000,
+      "remaining_amount": 48000,
+      "status": "OPEN",
+      "valid_from": "2026-06-01",
+      "valid_until": "2026-11-30",
+      "line_items": [
+        {"line_id": "L1", "description": "Monitor stand, adjustable", "quantity_ordered": 10, "quantity_invoiced": 0, "unit_price": 4800, "line_total": 48000}
+      ]
+    },
+    {
+      "po_number": "PO-4827",
+      "vendor_id": "V-042",
+      "currency": "INR",
+      "po_amount": 12000,
+      "remaining_amount": 12000,
+      "status": "OPEN",
+      "valid_from": "2026-06-15",
+      "valid_until": "2026-12-15",
+      "line_items": [
+        {"line_id": "L1", "description": "Cable ties, assorted", "quantity_ordered": 100, "quantity_invoiced": 0, "unit_price": 120, "line_total": 12000}
+      ]
+    },
+    {
+      "po_number": "PO-5482",
+      "vendor_id": "V-315",
+      "currency": "INR",
+      "po_amount": 80000,
+      "remaining_amount": 80000,
+      "status": "OPEN",
+      "valid_from": "2026-07-01",
+      "valid_until": "2027-01-31",
+      "line_items": [
+        {"line_id": "L1", "description": "Software license, annual", "quantity_ordered": 8, "quantity_invoiced": 0, "unit_price": 10000, "line_total": 80000}
+      ]
+    },
+    {
+      "po_number": "PO-20001",
+      "vendor_id": "V-315",
+      "currency": "INR",
+      "po_amount": 15000,
+      "remaining_amount": 15000,
+      "status": "OPEN",
+      "valid_from": "2026-07-01",
+      "valid_until": "2026-12-31",
+      "line_items": [
+        {"line_id": "L1", "description": "Software consulting - August", "quantity_ordered": 1, "quantity_invoiced": 0, "unit_price": 15000, "line_total": 15000}
+      ]
+    },
+    {
+      "po_number": "PO-20002",
+      "vendor_id": "V-428",
+      "currency": "INR",
+      "po_amount": 8000,
+      "remaining_amount": 8000,
+      "status": "OPEN",
+      "valid_from": "2026-07-01",
+      "valid_until": "2026-12-31",
+      "line_items": [
+        {"line_id": "L1", "description": "Consulting Services", "quantity_ordered": 1, "quantity_invoiced": 0, "unit_price": 8000, "line_total": 8000}
+      ]
+    },
+    {
+      "po_number": "PO-20003",
+      "vendor_id": "V-207",
+      "currency": "INR",
+      "po_amount": 9500,
+      "remaining_amount": 9500,
+      "status": "OPEN",
+      "valid_from": "2026-07-01",
+      "valid_until": "2026-12-31",
+      "line_items": [
+        {"line_id": "L1", "description": "Miscellaneous services", "quantity_ordered": 1, "quantity_invoiced": 0, "unit_price": 9500, "line_total": 9500}
+      ]
+    },
+    {
+      "po_number": "PO-20004",
+      "vendor_id": "V-101",
+      "currency": "INR",
+      "po_amount": 22000,
+      "remaining_amount": 22000,
+      "status": "OPEN",
+      "valid_from": "2026-07-01",
+      "valid_until": "2026-12-31",
+      "line_items": [
+        {"line_id": "L1", "description": "Marketing services", "quantity_ordered": 1, "quantity_invoiced": 0, "unit_price": 22000, "line_total": 22000}
+      ]
+    },
+    {
+      "po_number": "PO-10482",
+      "vendor_id": "V-428",
+      "currency": "INR",
+      "po_amount": 55000,
+      "remaining_amount": 55000,
+      "status": "OPEN",
+      "valid_from": "2026-06-01",
+      "valid_until": "2026-12-31",
+      "line_items": [
+        {"line_id": "L1", "description": "Widget assembly, black", "quantity_ordered": 20, "quantity_invoiced": 0, "unit_price": 1000, "line_total": 20000},
+        {"line_id": "L2", "description": "Widget assembly, blue", "quantity_ordered": 15, "quantity_invoiced": 0, "unit_price": 1000, "line_total": 15000},
+        {"line_id": "L3", "description": "Cable management kit", "quantity_ordered": 10, "quantity_invoiced": 0, "unit_price": 1200, "line_total": 12000},
+        {"line_id": "L4", "description": "Ergonomic wrist rest", "quantity_ordered": 10, "quantity_invoiced": 0, "unit_price": 500, "line_total": 5000},
+        {"line_id": "L5", "description": "Shipping and handling", "quantity_ordered": 1, "quantity_invoiced": 0, "unit_price": 3000, "line_total": 3000}
+      ]
+    }
+  ]
+}

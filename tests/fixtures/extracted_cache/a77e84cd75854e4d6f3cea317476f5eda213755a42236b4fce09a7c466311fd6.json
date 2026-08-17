@@ -1,0 +1,77 @@
+{
+  "invoice_number": "INV-UT-2026-201",
+  "invoice_date": "2026-08-20",
+  "due_date": null,
+  "vendor": {
+    "name": "Umbrella Trading Co.",
+    "tax_id": "AAACU7890F",
+    "address": null,
+    "bank_account": "KKBK0004567 / 45671234567890"
+  },
+  "currency": "INR",
+  "po_references": [
+    "PO-10482"
+  ],
+  "line_items": [
+    {
+      "description": "Widget assembly, black",
+      "quantity": 20,
+      "unit_price": 1000.0,
+      "line_total": 20000.0,
+      "tax_amount": null
+    },
+    {
+      "description": "Widget assembly, blue",
+      "quantity": 12,
+      "unit_price": 1000.0,
+      "line_total": 12000.0,
+      "tax_amount": null
+    },
+    {
+      "description": "Cable management kit",
+      "quantity": 10,
+      "unit_price": 1200.0,
+      "line_total": 12000.0,
+      "tax_amount": null
+    },
+    {
+      "description": "Ergonomic wrist rest",
+      "quantity": 10,
+      "unit_price": 500.0,
+      "line_total": 5000.0,
+      "tax_amount": null
+    },
+    {
+      "description": "Shipping and handling",
+      "quantity": 1,
+      "unit_price": 3000.0,
+      "line_total": 3000.0,
+      "tax_amount": null
+    },
+    {
+      "description": "Ergonomic mouse pad",
+      "quantity": 20,
+      "unit_price": 150.0,
+      "line_total": 3000.0,
+      "tax_amount": null
+    }
+  ],
+  "subtotal": 55000.0,
+  "tax_total": 0.0,
+  "grand_total": 55000.0,
+  "payment_terms": null,
+  "source_quotes": {
+    "invoice_date": "2026-08-20",
+    "grand_total": "INR 55,000.00",
+    "subtotal": "INR 55,000.00",
+    "tax_total": "INR 0.00",
+    "vendor.name": "Umbrella Trading Co.",
+    "invoice_number": "INV-UT-2026-201"
+  },
+  "field_confidence": {
+    "invoice_number": "HIGH",
+    "invoice_date": "HIGH",
+    "grand_total": "HIGH",
+    "vendor.name": "HIGH"
+  }
+}

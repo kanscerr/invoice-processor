@@ -1,0 +1,42 @@
+{
+  "invoice_number": "INV-GLX-2026-410",
+  "invoice_date": "2026-08-13",
+  "due_date": null,
+  "vendor": {
+    "name": "Globex Industries",
+    "tax_id": "AAACG5678C",
+    "address": null,
+    "bank_account": "ICIC0000456 / 00120100999123"
+  },
+  "currency": "INR",
+  "po_references": [
+    "PO-20004"
+  ],
+  "line_items": [
+    {
+      "description": "Marketing services",
+      "quantity": 1,
+      "unit_price": 22000.0,
+      "line_total": 22000.0,
+      "tax_amount": null
+    }
+  ],
+  "subtotal": 22000.0,
+  "tax_total": 0.0,
+  "grand_total": 22000.0,
+  "payment_terms": null,
+  "source_quotes": {
+    "invoice_date": "2026-08-13",
+    "grand_total": "INR 22,000.00",
+    "subtotal": "INR 22,000.00",
+    "tax_total": "INR 0.00",
+    "vendor.name": "Globex Industries",
+    "invoice_number": "INV-GLX-2026-410"
+  },
+  "field_confidence": {
+    "invoice_number": "HIGH",
+    "invoice_date": "HIGH",
+    "grand_total": "LOW",
+    "vendor.name": "HIGH"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "invoice_number": "INV-ACME-2026-044",
+  "invoice_date": "2026-08-15",
+  "due_date": null,
+  "vendor": {
+    "name": "Acme Corp",
+    "tax_id": "AAACA1234B",
+    "address": null,
+    "bank_account": "HDFC0001234 / 50100234567890"
+  },
+  "currency": "INR",
+  "po_references": [
+    "PO 482"
+  ],
+  "line_items": [
+    {
+      "description": "Mixed hardware fulfilment",
+      "quantity": 1,
+      "unit_price": 25423.0,
+      "line_total": 25423.0,
+      "tax_amount": null
+    },
+    {
+      "description": "Freight and duty",
+      "quantity": 1,
+      "unit_price": 4577.0,
+      "line_total": 4577.0,
+      "tax_amount": null
+    }
+  ],
+  "subtotal": 25423.0,
+  "tax_total": 4577.0,
+  "grand_total": 30000.0,
+  "payment_terms": null,
+  "source_quotes": {
+    "invoice_date": "2026-08-15",
+    "grand_total": "INR 30,000.00",
+    "subtotal": "INR 25,423.00",
+    "tax_total": "INR 4,577.00",
+    "vendor.name": "Acme Corp",
+    "invoice_number": "INV-ACME-2026-044"
+  },
+  "field_confidence": {
+    "invoice_number": "HIGH",
+    "invoice_date": "HIGH",
+    "grand_total": "HIGH",
+    "vendor.name": "HIGH"
+  }
+}

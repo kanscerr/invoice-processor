@@ -1,0 +1,299 @@
+{% extends "_base.html.j2" %}
+{% block title %}Dashboard — Invoice Processing{% endblock %}
+
+{% block styles %}
+  .counts { display: flex; gap: 12px; margin: 20px 0 24px 0; }
+  .count-tile {
+    padding: 10px 16px; border-radius: 10px; border: 1px solid;
+    font-size: 12px; font-weight: 500; letter-spacing: 0.03em; color: #374151;
+  }
+  .count-tile .num { font-size: 26px; font-weight: 700; margin-right: 8px; letter-spacing: -0.02em; }
+  .count-tile.total { background: #f3f4f6; border-color: #d1d5db; }
+  .count-tile.approve { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+  .count-tile.review  { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+  .count-tile.reject  { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+  .count-tile.active { box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.25); }
+
+  .upload-card {
+    padding: 22px; border: 2px dashed #d1d5db; border-radius: 12px;
+    background: #fff; margin-bottom: 28px;
+    transition: border-color 120ms, background 120ms;
+  }
+  .upload-card.dragover { border-color: var(--accent); background: #eff6ff; }
+  .upload-card p { margin: 4px 0; color: #6b7280; font-size: 13px; }
+  .upload-card .upload-cta { font-size: 15px; font-weight: 600; color: #1a1a1a; margin: 0 0 6px 0; }
+  .upload-card input[type=file] { display: none; }
+  .upload-card label.file-btn {
+    display: inline-block; margin-top: 10px; padding: 8px 14px;
+    background: var(--accent); color: white; border-radius: 8px;
+    font-size: 13px; font-weight: 500; cursor: pointer;
+  }
+  .upload-card .status { margin-top: 12px; font-size: 13px; color: #374151; }
+  .upload-card .toggle-help { margin-top: 14px; font-size: 12px; color: #6b7280; line-height: 1.55; max-width: 620px; }
+  .inflight-tag {
+    margin-left: 10px; font-size: 11px; font-weight: 500;
+    padding: 3px 9px; border-radius: 999px; background: #dbeafe; color: #1e40af;
+    vertical-align: middle;
+  }
+  @media (prefers-color-scheme: dark) {
+    .inflight-tag { background: #1e293b; color: #93c5fd; }
+  }
+  .upload-card .toggle-help code { background: #f3f4f6; padding: 1px 5px; border-radius: 4px; font-size: 11px; color: #374151; }
+  @media (prefers-color-scheme: dark) {
+    .upload-card .toggle-help code { background: #232326; color: #d1d5db; }
+  }
+
+  table.runs {
+    width: 100%; border-collapse: collapse; font-size: 13px; background: #fff;
+    border-radius: 10px; overflow: hidden; border: 1px solid #e5e7eb;
+  }
+  table.runs th {
+    text-align: left; padding: 12px 14px; background: #f9fafb;
+    font-weight: 500; color: #6b7280; font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  table.runs td { padding: 12px 14px; border-bottom: 1px solid #f3f4f6; vertical-align: top; }
+  table.runs tr:hover td { background: #fafbfc; }
+  table.runs .filename { font-weight: 500; color: #111827; }
+  table.runs .filename a { color: inherit; }
+  table.runs .reason { color: #6b7280; }
+  table.runs .amount { font-variant-numeric: tabular-nums; }
+  .empty-state {
+    padding: 40px 24px; text-align: center; color: #9ca3af;
+    background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    .upload-card { background: #111114; border-color: #3d3d42; }
+    .upload-card.dragover { background: #0f1d33; }
+    .upload-card p { color: #9ca3af; }
+    .upload-card .upload-cta { color: #e5e5e5; }
+    .upload-card .status { color: #d1d5db; }
+    .count-tile.total { background: #1a1a1c; border-color: #3d3d42; color: #d1d5db; }
+    .count-tile.approve { background: #052e1c; border-color: #10b981; color: #a7f3d0; }
+    .count-tile.review  { background: #3b2508; border-color: #f59e0b; color: #fde68a; }
+    .count-tile.reject  { background: #3b0e0e; border-color: #ef4444; color: #fecaca; }
+    table.runs { background: #111114; border-color: #232326; }
+    table.runs th { background: #17171a; color: #9ca3af; border-bottom-color: #232326; }
+    table.runs td { border-bottom-color: #232326; }
+    table.runs tr:hover td { background: #17171a; }
+    table.runs .filename { color: #f3f4f6; }
+    table.runs .reason { color: #9ca3af; }
+    .empty-state { background: #111114; border-color: #232326; }
+  }
+
+  .inflight-banner {
+    display: flex; align-items: center; gap: 14px;
+    margin: 4px 0 20px 0; padding: 14px 20px;
+    background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+    border: 1px solid #93c5fd; border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.12);
+    animation: banner-in 260ms ease-out;
+  }
+  .inflight-body { flex: 1; }
+  .inflight-title { font-size: 15px; font-weight: 600; color: #1e3a8a; letter-spacing: -0.01em; }
+  .inflight-title #inflightCount { font-variant-numeric: tabular-nums; }
+  .inflight-sub { margin-top: 3px; font-size: 12px; color: #3730a3; }
+  .spinner {
+    width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0;
+    border: 2.5px solid rgba(30, 64, 175, 0.2);
+    border-top-color: #2563eb;
+    animation: spin 800ms linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes banner-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @media (prefers-color-scheme: dark) {
+    .inflight-banner {
+      background: linear-gradient(135deg, #172554 0%, #1e3a8a 100%);
+      border-color: #3b82f6;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.25);
+    }
+    .inflight-title { color: #dbeafe; }
+    .inflight-sub   { color: #93c5fd; }
+    .spinner { border-color: rgba(147, 197, 253, 0.25); border-top-color: #93c5fd; }
+  }
+{% endblock %}
+
+{% block content %}
+<div id="inflightBanner" class="inflight-banner" style="display:{% if active_uploads and active_uploads > 0 %}flex{% else %}none{% endif %};">
+  <span class="spinner" aria-hidden="true"></span>
+  <div class="inflight-body">
+    <div class="inflight-title" id="inflightTitle">Processing <span id="inflightCount">{{ active_uploads or 0 }}</span> invoice(s)…</div>
+    <div class="inflight-sub">Each pipeline runs 7 stages. The dashboard will refresh automatically as they finish.</div>
+  </div>
+</div>
+
+<h1>Runs</h1>
+
+<div class="upload-card" id="upload" ondragover="event.preventDefault(); this.classList.add('dragover')"
+     ondragleave="this.classList.remove('dragover')"
+     ondrop="event.preventDefault(); this.classList.remove('dragover'); handleFiles(event.dataTransfer.files)">
+  <div class="upload-cta">Upload invoice PDF(s)</div>
+  <p>Drop one or many. Single upload streams live; batches drop straight into the dashboard as they finish.</p>
+  <label class="file-btn" for="fileinput">Choose PDF(s)</label>
+  <input id="fileinput" type="file" accept="application/pdf" multiple onchange="handleFiles(this.files)">
+  <div class="toggle-help">
+    Extraction calls the LLM live (set <code>ANTHROPIC_API_KEY</code> or <code>OPENAI_API_KEY</code>) — you'll see the extract stage take real time in the live run view. If no key is set, the pipeline falls back to a shipped extraction cache for the fixture PDFs so the demo still works offline.
+  </div>
+  <div class="status" id="uploadStatus"></div>
+</div>
+
+<div class="counts">
+  <a href="/" class="count-tile total{% if active_filter == 'ALL' %} active{% endif %}"
+     style="text-decoration:none;">
+    <span class="num">{{ total }}</span> total
+  </a>
+  <a href="/?decision=approve" class="count-tile approve{% if active_filter == 'APPROVE' %} active{% endif %}"
+     style="text-decoration:none;">
+    <span class="num">{{ counts.APPROVE }}</span> approved
+  </a>
+  <a href="/?decision=review" class="count-tile review{% if active_filter == 'REVIEW' %} active{% endif %}"
+     style="text-decoration:none;">
+    <span class="num">{{ counts.REVIEW }}</span> review
+  </a>
+  <a href="/?decision=reject" class="count-tile reject{% if active_filter == 'REJECT' %} active{% endif %}"
+     style="text-decoration:none;">
+    <span class="num">{{ counts.REJECT }}</span> rejected
+  </a>
+</div>
+
+{% if rows %}
+<table class="runs">
+  <thead>
+    <tr>
+      <th>Time</th><th>File</th><th>Vendor</th><th>Amount</th>
+      <th>Decision</th><th>Primary reason</th><th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in rows %}
+    <tr>
+      <td>{{ r.ingested_at[11:19] if r.ingested_at else '—' }}</td>
+      <td class="filename">
+        <a href="/runs/{{ r.run_id }}">{{ r.invoice_file }}</a>
+      </td>
+      <td>{{ r.vendor }}</td>
+      <td class="amount">{{ r.currency }} {{ r.amount }}</td>
+      <td>
+        <span class="badge {{ r.decision_class }}">{{ r.decision }}</span>
+        {% if r.extraction_method == "vision" %}
+          <span class="badge vision" title="Extracted via LLM vision (OCR)">OCR</span>
+        {% endif %}
+      </td>
+      <td class="reason">{{ r.primary_reason }}</td>
+      <td><a href="/runs/{{ r.run_id }}">Open →</a></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+  No runs yet. Upload an invoice above to get started.
+</div>
+{% endif %}
+
+<script>
+async function handleFiles(files) {
+  if (!files || !files.length) return;
+  const status = document.getElementById('uploadStatus');
+
+  const pdfs = Array.from(files).filter(f => f.name.toLowerCase().endsWith('.pdf'));
+  const skipped = files.length - pdfs.length;
+  if (!pdfs.length) {
+    status.textContent = 'Only PDF files are accepted.';
+    return;
+  }
+
+  // Single upload → stream live, same as before.
+  if (pdfs.length === 1) {
+    const file = pdfs[0];
+    status.textContent = 'Uploading ' + file.name + '...';
+    const fd = new FormData(); fd.append('file', file);
+    try {
+      const resp = await fetch('/upload', {method: 'POST', body: fd});
+      if (!resp.ok) { status.textContent = 'Upload failed: ' + await resp.text(); return; }
+      const data = await resp.json();
+      window.location.href = data.live_url;
+    } catch (e) { status.textContent = 'Upload failed: ' + e; }
+    return;
+  }
+
+  // Batch upload → dispatch all in parallel, redirect to dashboard when settled.
+  status.textContent = 'Uploading ' + pdfs.length + ' files' + (skipped ? ' (' + skipped + ' non-PDF skipped)' : '') + '...';
+  let done = 0, failed = 0;
+  const promises = pdfs.map(async (file) => {
+    const fd = new FormData(); fd.append('file', file);
+    try {
+      const resp = await fetch('/upload', {method: 'POST', body: fd});
+      if (!resp.ok) throw new Error(await resp.text());
+    } catch (e) { failed += 1; }
+    finally {
+      done += 1;
+      status.textContent = 'Uploaded ' + done + ' / ' + pdfs.length + (failed ? ' (' + failed + ' failed)' : '');
+    }
+  });
+  await Promise.all(promises);
+  status.textContent = 'All ' + pdfs.length + ' uploads dispatched. Loading dashboard…';
+  // Small pause so the reviewer registers what happened, then refresh.
+  setTimeout(() => { window.location.href = '/'; }, 800);
+}
+
+// Auto-open the file picker if the top-bar "Upload invoice" button navigated
+// here from another page (adds ?upload=1). Cleans the URL afterwards so a
+// refresh doesn't re-open the picker.
+(function autoOpenPicker() {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('upload') === '1') {
+    const picker = document.getElementById('fileinput');
+    if (picker) picker.click();
+    params.delete('upload');
+    const cleanUrl = window.location.pathname + (params.toString() ? '?' + params : '');
+    window.history.replaceState({}, '', cleanUrl);
+  }
+})();
+
+// Poll /api/status while any worker is active. Updates the banner count
+// live, refreshes the row list when runs finish, and hides the banner
+// cleanly when no workers remain.
+(function pollStatus() {
+  const banner = document.getElementById('inflightBanner');
+  const countEl = document.getElementById('inflightCount');
+  let initialTotal = {{ total }};
+  let currentActive = {{ active_uploads or 0 }};
+
+  async function tick() {
+    try {
+      const resp = await fetch('/api/status');
+      if (!resp.ok) throw new Error('bad status');
+      const s = await resp.json();
+
+      // Banner visibility follows the active-worker count.
+      if (s.active_uploads > 0) {
+        banner.style.display = 'flex';
+        countEl.textContent = s.active_uploads;
+      } else if (currentActive > 0) {
+        // Just settled — refresh the row list once so the new runs show up,
+        // then hide the banner.
+        window.location.reload();
+        return;
+      } else {
+        banner.style.display = 'none';
+      }
+      currentActive = s.active_uploads;
+
+      // Row list also refreshes if the total changed while workers are running
+      // (e.g. one of the batch finished but others are still going).
+      if (s.total_runs !== initialTotal && s.active_uploads > 0) {
+        window.location.reload();
+        return;
+      }
+    } catch (_) {}
+    setTimeout(tick, 1200);
+  }
+  setTimeout(tick, 1200);
+})();
+</script>
+{% endblock %}

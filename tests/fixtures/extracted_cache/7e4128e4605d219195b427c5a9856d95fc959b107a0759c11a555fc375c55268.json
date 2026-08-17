@@ -1,0 +1,49 @@
+{
+  "invoice_number": "INV-GLX-2026-999",
+  "invoice_date": "2026-08-06",
+  "due_date": null,
+  "vendor": {
+    "name": "Globex Industries Pvt Ltd",
+    "tax_id": "AAACG5678C",
+    "address": null,
+    "bank_account": "HDFC0009999 / 12345678900001"
+  },
+  "currency": "INR",
+  "po_references": [
+    "PO-10003"
+  ],
+  "line_items": [
+    {
+      "description": "Marketing campaign services, August",
+      "quantity": 1,
+      "unit_price": 25000.0,
+      "line_total": 25000.0,
+      "tax_amount": null
+    },
+    {
+      "description": "Design and creative fees",
+      "quantity": 1,
+      "unit_price": 5000.0,
+      "line_total": 5000.0,
+      "tax_amount": null
+    }
+  ],
+  "subtotal": 30000.0,
+  "tax_total": 0.0,
+  "grand_total": 30000.0,
+  "payment_terms": null,
+  "source_quotes": {
+    "invoice_date": "2026-08-06",
+    "grand_total": "INR 30,000.00",
+    "subtotal": "INR 30,000.00",
+    "tax_total": "INR 0.00",
+    "vendor.name": "Globex Industries Pvt Ltd",
+    "invoice_number": "INV-GLX-2026-999"
+  },
+  "field_confidence": {
+    "invoice_number": "HIGH",
+    "invoice_date": "HIGH",
+    "grand_total": "HIGH",
+    "vendor.name": "HIGH"
+  }
+}

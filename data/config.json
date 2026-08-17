@@ -1,0 +1,59 @@
+{
+  "tolerance": {
+    "amount_pct": 0.02,
+    "amount_abs": 500,
+    "amount_hard_pct": 0.05,
+    "self_consistency_rupees": 1
+  },
+  "vendor": {
+    "fuzzy_pass": 0.85,
+    "fuzzy_warn": 0.70
+  },
+  "po": {
+    "amount_window_pct": 0.20,
+    "date_buffer_before_days": 7,
+    "date_buffer_after_days": 30,
+    "scoring_weights": {
+      "vendor": 0.5,
+      "amount": 0.3,
+      "date": 0.2
+    },
+    "auto_match_score_min": 0.75,
+    "auto_match_dominance_gap": 0.20
+  },
+  "date_sanity": {
+    "future_days_max": 30,
+    "past_days_max": 365
+  },
+  "duplicate": {
+    "window_days": 90,
+    "invoice_number_lev_threshold": 1
+  },
+  "tax": {
+    "min_implied_rate": 0.0,
+    "max_implied_rate": 0.30
+  },
+  "line_items": {
+    "auto_match_threshold": 0.75
+  },
+  "llm": {
+    "provider": "openai",
+    "temperature": 0,
+    "max_retries": 1,
+    "vision_enabled": true,
+    "providers": {
+      "anthropic": {
+        "model_extract": "claude-sonnet-5",
+        "model_lineitem": "claude-haiku-4-5-20251001",
+        "model_vision": "claude-sonnet-5"
+      },
+      "openai": {
+        "model_extract": "gpt-4o",
+        "model_lineitem": "gpt-4o-mini",
+        "model_vision": "gpt-4o"
+      }
+    },
+    "_note": "To switch providers, change llm.provider and export the matching API key (ANTHROPIC_API_KEY / OPENAI_API_KEY). Model IDs per stage live under llm.providers.<name>. Set vision_enabled=false to disable OCR fallback (scanned PDFs will route to REVIEW instead)."
+  },
+  "currency_default": "INR"
+}

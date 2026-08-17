@@ -1,0 +1,217 @@
+{% extends "_base.html.j2" %}
+{% block title %}Live run — Invoice Processing{% endblock %}
+
+{% block styles %}
+  .live-hero { padding: 4px 0 20px 0; }
+  .live-hero .status-line { color: #6b7280; font-size: 13px; margin-top: 6px; }
+  .live-hero .filename { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #374151; }
+
+  .stages { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+  .stage {
+    display: grid; grid-template-columns: 32px 1fr 120px 90px;
+    align-items: center; gap: 16px;
+    padding: 14px 18px; background: #fff; border: 1px solid #e5e7eb;
+    border-radius: 12px; transition: background 200ms, border-color 200ms, transform 200ms;
+    opacity: 0.55;
+  }
+  .stage.active {
+    border-color: var(--accent); background: #eff6ff;
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.15);
+    opacity: 1;
+    animation: pulse 1.2s infinite;
+  }
+  .stage.done { opacity: 1; }
+  .stage.done.ok { border-left: 4px solid #10b981; }
+  .stage.done.failed { border-left: 4px solid #ef4444; }
+  .stage.done.skipped { border-left: 4px solid #9ca3af; }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 4px 14px rgba(37, 99, 235, 0.15); }
+    50%      { box-shadow: 0 6px 22px rgba(37, 99, 235, 0.3); }
+  }
+
+  .stage .icon {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: #f3f4f6; color: #9ca3af; font-weight: 600; font-size: 13px;
+  }
+  .stage.active .icon { background: var(--accent); color: white; }
+  .stage.done.ok .icon { background: #10b981; color: white; }
+  .stage.done.failed .icon { background: #ef4444; color: white; }
+  .stage.done.skipped .icon { background: #9ca3af; color: white; }
+
+  .stage .name { font-weight: 600; font-size: 14px; color: #111827; }
+  .stage .detail { font-size: 12px; color: #6b7280; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .stage .duration { font-size: 12px; color: #6b7280; font-variant-numeric: tabular-nums; text-align: right; }
+  .stage .badge-slot { text-align: right; }
+
+  .decision-panel {
+    margin-top: 28px; padding: 20px 24px; border-radius: 12px; border: 1px solid;
+    display: none;
+  }
+  .decision-panel.show { display: block; animation: slideup 400ms ease-out; }
+  @keyframes slideup {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .decision-panel .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; opacity: 0.75; }
+  .decision-panel .verdict { font-size: 24px; font-weight: 700; margin: 4px 0 8px 0; letter-spacing: -0.01em; }
+  .decision-panel .why { font-size: 14px; }
+  .decision-panel .actions { margin-top: 16px; }
+  .decision-panel.approve { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+  .decision-panel.review  { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+  .decision-panel.reject  { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+
+  @media (prefers-color-scheme: dark) {
+    .stage { background: #111114; border-color: #232326; }
+    .stage.active { background: #0f1d33; border-color: var(--accent); }
+    .stage .name { color: #f3f4f6; }
+    .stage .icon { background: #232326; color: #9ca3af; }
+    .decision-panel.approve { background: #052e1c; border-color: #10b981; color: #a7f3d0; }
+    .decision-panel.review  { background: #3b2508; border-color: #f59e0b; color: #fde68a; }
+    .decision-panel.reject  { background: #3b0e0e; border-color: #ef4444; color: #fecaca; }
+  }
+{% endblock %}
+
+{% block content %}
+<div class="live-hero">
+  <h1 id="pageTitle">Processing…</h1>
+  <div class="status-line">Run <span class="filename" id="runId">{{ run_id }}</span></div>
+  <div class="status-line" id="statusLine">Waiting for pipeline to start…</div>
+</div>
+
+<h2>Pipeline stages</h2>
+<div class="stages" id="stages">
+  {% for name, label in [
+    ('ingest', 'Ingest'),
+    ('extract', 'Extract'),
+    ('normalize', 'Normalize'),
+    ('retrieve', 'Retrieve PO candidates'),
+    ('lineitem_match', 'Match line items'),
+    ('reconcile', 'Reconcile (R1–R10 checks)'),
+    ('decide', 'Decide'),
+  ] %}
+  <div class="stage" data-stage="{{ name }}">
+    <div class="icon">{{ loop.index }}</div>
+    <div>
+      <div class="name">{{ label }}</div>
+      <div class="detail" data-role="detail"></div>
+    </div>
+    <div class="duration" data-role="duration"></div>
+    <div class="badge-slot" data-role="badge"></div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="decision-panel" id="decisionPanel">
+  <div class="label">Decision</div>
+  <div class="verdict" id="decisionVerdict"></div>
+  <div class="why" id="decisionWhy"></div>
+  <div class="actions">
+    <a class="btn btn-primary" id="reportLink">Open full report →</a>
+    <a class="btn btn-secondary" href="/">Back to dashboard</a>
+  </div>
+</div>
+
+<script>
+  const runId = {{ run_id | tojson }};
+  const statusLine = document.getElementById('statusLine');
+  const stages = {};
+  document.querySelectorAll('.stage').forEach(el => {
+    stages[el.dataset.stage] = el;
+  });
+
+  function setActive(name) {
+    Object.values(stages).forEach(el => el.classList.remove('active'));
+    const el = stages[name];
+    if (el) el.classList.add('active');
+  }
+
+  function markDone(name, status, detail, duration) {
+    const el = stages[name];
+    if (!el) return;
+    el.classList.remove('active');
+    el.classList.add('done', status || 'ok');
+    if (detail) el.querySelector('[data-role=detail]').textContent = detail;
+    if (duration != null) el.querySelector('[data-role=duration]').textContent = duration.toFixed(1) + ' ms';
+    const badgeEl = el.querySelector('[data-role=badge]');
+    badgeEl.innerHTML = '';
+    if (status === 'failed') {
+      badgeEl.innerHTML = '<span class="badge reject">FAIL</span>';
+    } else if (status === 'skipped') {
+      badgeEl.innerHTML = '<span class="badge pending">SKIP</span>';
+    } else {
+      badgeEl.innerHTML = '<span class="badge approve">OK</span>';
+    }
+  }
+
+  function detailFor(stage, extra) {
+    if (!extra) return '';
+    switch (stage) {
+      case 'ingest':
+        if (extra.extraction_hint === 'vision') return 'scanned PDF detected — will run vision OCR';
+        if (extra.short_circuit) return 'short-circuit: ' + extra.short_circuit;
+        return '';
+      case 'extract':
+        return extra.method === 'vision' ? 'via LLM vision (OCR)' : (extra.method || '');
+      case 'normalize':
+        if (!extra.vendor_id) return 'vendor unresolved';
+        return 'vendor ' + extra.vendor_id + ' (' + (extra.match_method || '?') + ')';
+      case 'retrieve':
+        if (extra.matched_po) return 'matched ' + extra.matched_po;
+        return (extra.candidates && extra.candidates.length ? extra.candidates.length + ' candidates' : 'no match');
+      case 'lineitem_match':
+        return (extra.matched || 0) + ' matched, ' + (extra.unmatched || 0) + ' unmatched';
+      case 'reconcile':
+        return (extra.pass || 0) + ' pass · ' + (extra.warn || 0) + ' warn · ' + (extra.fail || 0) + ' fail';
+      case 'decide':
+        return extra.decision || '';
+    }
+    return '';
+  }
+
+  const source = new EventSource('/runs/' + runId + '/stream');
+
+  source.addEventListener('started', (evt) => {
+    const data = JSON.parse(evt.data);
+    statusLine.textContent = 'Pipeline started for ' + (data.filename || 'invoice');
+    document.getElementById('pageTitle').textContent = 'Processing ' + (data.filename || '');
+    setActive('ingest');
+  });
+
+  source.addEventListener('stage', (evt) => {
+    const data = JSON.parse(evt.data);
+    markDone(data.stage, data.status, detailFor(data.stage, data.extra), data.duration_ms);
+
+    // Advance the "active" indicator to the next known stage.
+    const order = ['ingest','extract','normalize','retrieve','lineitem_match','reconcile','decide'];
+    const idx = order.indexOf(data.stage);
+    if (idx >= 0 && idx < order.length - 1) {
+      setActive(order[idx + 1]);
+    }
+  });
+
+  source.addEventListener('done', (evt) => {
+    const data = JSON.parse(evt.data);
+    Object.values(stages).forEach(el => el.classList.remove('active'));
+    const decisionKey = (data.decision || 'PENDING').toLowerCase();
+    const panel = document.getElementById('decisionPanel');
+    panel.classList.add('show', decisionKey);
+    document.getElementById('decisionVerdict').textContent = 'DECISION: ' + data.decision;
+    document.getElementById('decisionWhy').textContent = data.primary_reason || '';
+    document.getElementById('reportLink').href = '/runs/' + (data.final_run_id || runId);
+    document.getElementById('pageTitle').textContent = data.decision;
+    statusLine.textContent = 'Completed at ' + new Date().toLocaleTimeString();
+    source.close();
+  });
+
+  source.addEventListener('error', (evt) => {
+    if (evt.data) {
+      try {
+        const data = JSON.parse(evt.data);
+        statusLine.textContent = 'Error: ' + data.error;
+      } catch (_) {}
+    }
+  });
+</script>
+{% endblock %}

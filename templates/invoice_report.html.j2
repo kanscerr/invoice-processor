@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{ rr.run_id }} — {{ rr.invoice_file }}</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    max-width: 940px; margin: 32px auto; padding: 0 24px;
+    line-height: 1.5; color: #1a1a1a; background: #fafafa;
+  }
+  h1 { margin: 0 0 4px 0; font-size: 20px; font-weight: 600; }
+  h2 { margin: 24px 0 8px 0; font-size: 15px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: #666; }
+  .meta { color: #666; font-size: 13px; margin-bottom: 20px; }
+  .meta span { margin-right: 18px; }
+
+  .decision-box {
+    padding: 14px 18px; border-radius: 8px; margin: 16px 0 22px 0;
+    border: 1px solid; font-weight: 500;
+  }
+  .decision-box .verdict { font-size: 20px; font-weight: 700; letter-spacing: 0.06em; }
+  .decision-box .why { margin-top: 6px; font-weight: 400; color: #ffffff; }
+  .approve { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+  .review  { background: #fffbeb; border-color: #f59e0b; color: #92400e; }
+  .reject  { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+  .pending { background: #f3f4f6; border-color: #9ca3af; color: #374151; }
+
+  .checks { border-collapse: collapse; width: 100%; margin-top: 4px; }
+  .checks td { padding: 8px 0; border-bottom: 1px solid #eee; vertical-align: top; font-size: 14px; }
+  .checks td.icon { width: 26px; font-size: 16px; }
+  .checks td.name { width: 140px; color: #333; font-weight: 500; }
+  .checks td.reason { color: #555; }
+  .icon.pass { color: #10b981; }
+  .icon.warn { color: #f59e0b; }
+  .icon.fail { color: #ef4444; }
+
+  details { margin: 12px 0; background: #fff; border-radius: 6px; padding: 8px 12px; border: 1px solid #e5e7eb; }
+  details summary { cursor: pointer; color: #555; font-size: 13px; }
+  details pre { background: #f7f7f7; padding: 8px 12px; border-radius: 4px; overflow-x: auto; font-size: 12px; }
+
+  .lineitems { border-collapse: collapse; width: 100%; margin-top: 4px; font-size: 14px; }
+  .lineitems th, .lineitems td { padding: 6px 8px; border-bottom: 1px solid #eee; text-align: left; }
+  .lineitems th { font-weight: 500; color: #666; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .lineitems .unmatched { color: #b45309; font-weight: 500; }
+  .lineitems .matched { color: #059669; }
+
+  .fields { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .fields td { padding: 5px 8px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  .fields td.field-name { color: #666; width: 200px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .fields td.field-value { font-weight: 500; }
+  .fields td.field-quote { color: #666; font-style: italic; font-size: 12px; }
+  .conf-HIGH { color: #059669; font-size: 11px; }
+  .conf-MEDIUM { color: #d97706; font-size: 11px; }
+  .conf-LOW { color: #dc2626; font-size: 11px; font-weight: 600; }
+
+  .action-box { background: #fff; border: 1px dashed #d1d5db; padding: 12px 16px; border-radius: 6px; margin: 8px 0 20px 0; }
+  .action-callout {
+    margin: -14px 0 22px 0;
+    padding: 12px 18px 14px 18px;
+    border-radius: 0 0 8px 8px;
+    border: 1px solid;
+    border-top: none;
+    background: rgba(255, 255, 255, 0.55);
+  }
+  .action-callout .action-label {
+    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+    opacity: 0.75; margin-bottom: 4px;
+  }
+  .action-callout .action-text { font-size: 14px; line-height: 1.55; font-weight: 500; }
+  .action-callout.review  { border-color: #f59e0b; color: #92400e; }
+  .action-callout.reject  { border-color: #ef4444; color: #991b1b; }
+  .action-callout.approve { border-color: #10b981; color: #065f46; }
+  @media (prefers-color-scheme: dark) {
+    .action-callout { background: rgba(0, 0, 0, 0.25); }
+    .action-callout.review  { color: #fde68a; border-color: #f59e0b; }
+    .action-callout.reject  { color: #fecaca; border-color: #ef4444; }
+    .action-callout.approve { color: #a7f3d0; border-color: #10b981; }
+  }
+  .buttons button {
+    padding: 8px 14px; border: 1px solid #d1d5db; background: #fff; color: #374151;
+    border-radius: 6px; margin-right: 8px; font-size: 13px; cursor: not-allowed; opacity: 0.65;
+  }
+  .footnote { color: #999; font-size: 11px; margin-top: 6px; }
+  .compare-links { margin-top: 6px; font-size: 12px; color: #666; }
+  .compare-links a { color: #2563eb; text-decoration: none; margin-left: 10px; }
+  .compare-links a:hover { text-decoration: underline; }
+  .vision-badge {
+    display: inline-block; margin: 8px 0 12px 0; padding: 4px 10px;
+    background: #eff6ff; border: 1px solid #93c5fd; color: #1e40af;
+    border-radius: 12px; font-size: 12px; font-weight: 500;
+  }
+  @media (prefers-color-scheme: dark) {
+    .vision-badge { background: #1e293b; border-color: #3b82f6; color: #93c5fd; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body { color: #e5e5e5; background: #0f0f10; }
+    h2 { color: #9ca3af; }
+    .meta { color: #9ca3af; }
+    .checks td { border-bottom-color: #232326; }
+    .checks td.name { color: #d1d5db; }
+    .checks td.reason { color: #a3a3a3; }
+    details { background: #1a1a1c; border-color: #2d2d31; }
+    details summary { color: #a3a3a3; }
+    details pre { background: #111113; color: #d1d5db; }
+    .lineitems th, .lineitems td { border-bottom-color: #232326; }
+    .fields td { border-bottom-color: #232326; }
+    .fields td.field-name { color: #9ca3af; }
+    .fields td.field-quote { color: #9ca3af; }
+    .action-box { background: #1a1a1c; border-color: #3d3d42; }
+    .buttons button { background: #1a1a1c; border-color: #3d3d42; color: #d1d5db; }
+    .approve { background: #052e1c; border-color: #10b981; color: #a7f3d0; }
+    .review  { background: #3b2508; border-color: #f59e0b; color: #fde68a; }
+    .reject  { background: #3b0e0e; border-color: #ef4444; color: #fecaca; }
+    .pending { background: #1f2937; border-color: #6b7280; color: #d1d5db; }
+  }
+</style>
+</head>
+<body>
+  <h1>{{ rr.invoice_file }}</h1>
+  <div class="meta">
+    <span><strong>Vendor:</strong> {{ rr.extracted_invoice.vendor.name if rr.extracted_invoice else "—" }}</span>
+    <span><strong>Amount:</strong> {{ "%s%.2f"|format(rr.extracted_invoice.currency + " ", rr.extracted_invoice.grand_total) if rr.extracted_invoice else "—" }}</span>
+    <span><strong>Run:</strong> {{ rr.run_id }}</span>
+    <span><strong>Processed:</strong> {{ rr.ingested_at }}</span>
+    {% if pdf_link %}
+      <span>&nbsp;·&nbsp;<a href="{{ pdf_link }}" target="_blank">Open invoice PDF &rarr;</a></span>
+    {% endif %}
+  </div>
+  {% if vision_extracted %}
+    <div class="vision-badge" title="Extracted via LLM vision (OCR) — fields were read from a rasterised image, not from a text layer. Eyeball the numbers before approving high-value invoices.">
+      &#128248; Extracted via LLM vision (OCR)
+    </div>
+  {% endif %}
+
+  <div class="decision-box {{ decision_class }}">
+    <div class="verdict">DECISION: {{ rr.decision }}</div>
+    {% if primary_reason %}
+      <div class="why">{{ primary_reason }}</div>
+    {% endif %}
+  </div>
+
+  {% if rr.recommended_action and rr.decision != "APPROVE" %}
+  <div class="action-callout {{ decision_class }}">
+    <div class="action-label">Recommended action</div>
+    <div class="action-text">{{ rr.recommended_action }}</div>
+  </div>
+  {% endif %}
+
+  <h2>Checks</h2>
+  <table class="checks">
+    {% for c in checks %}
+    <tr>
+      <td class="icon {{ c.cls }}">{{ c.icon | safe }}</td>
+      <td class="name">{{ c.label }}</td>
+      <td class="reason">
+        {{ c.reason }}
+        {% if c.prior_report_link or c.prior_pdf_link %}
+          <div class="compare-links">
+            Compare with prior invoice{{ (" " ~ c.prior_invoice_number) if c.prior_invoice_number else "" }}:
+            {% if c.prior_pdf_link %}
+              <a href="{{ c.prior_pdf_link }}" target="_blank">Open prior PDF &rarr;</a>
+            {% endif %}
+            {% if c.prior_report_link %}
+              <a href="{{ c.prior_report_link }}">Open prior report &rarr;</a>
+            {% endif %}
+          </div>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+
+  {% if line_items %}
+    <h2>Line items</h2>
+    <table class="lineitems">
+      <tr>
+        <th>#</th><th>Description</th><th>Qty</th><th>Line total</th><th>PO line</th><th>Method</th><th>Reasoning</th>
+      </tr>
+      {% for li in line_items %}
+      <tr>
+        <td>{{ li.index + 1 }}</td>
+        <td>{{ li.description }}</td>
+        <td>{{ li.quantity }}</td>
+        <td>{{ "%.2f"|format(li.line_total) }}</td>
+        <td class="{{ 'matched' if li.matched else 'unmatched' }}">{{ li.po_line_id if li.po_line_id else "UNMATCHED" }}</td>
+        <td>{{ li.method }}</td>
+        <td>{{ li.reasoning }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  {% endif %}
+
+  {% if extracted_fields %}
+  <details>
+    <summary>Extracted fields (source-verified)</summary>
+    <table class="fields">
+      {% for f in extracted_fields %}
+        <tr>
+          <td class="field-name">{{ f.name }}</td>
+          <td class="field-value">{{ f.value }}
+            {% if f.confidence %}
+              <span class="conf-{{ f.confidence }}">[{{ f.confidence }}]</span>
+            {% endif %}
+          </td>
+          <td class="field-quote">{{ ('"' ~ f.source_quote ~ '"') if f.source_quote else "" }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+  </details>
+  {% endif %}
+
+  {% if rr.po_candidates %}
+  <details>
+    <summary>PO candidates considered ({{ rr.po_candidates|length }})</summary>
+    <table class="fields">
+      <tr><td class="field-name">PO number</td><td>Score</td><td>Reason</td></tr>
+      {% for c in rr.po_candidates %}
+        <tr>
+          <td class="field-name">{{ c.po_number }}</td>
+          <td>{{ "%.2f"|format(c.score) }}</td>
+          <td>{{ c.reason }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+    <div class="footnote">Retrieval reason: {{ rr.matched_po_reason }}</div>
+  </details>
+  {% endif %}
+
+  <details>
+    <summary>Full audit record (JSON)</summary>
+    <pre>{{ rr.model_dump_json(indent=2) }}</pre>
+  </details>
+
+  <h2>Reviewer actions</h2>
+  <div class="buttons">
+    <button disabled>Approve</button>
+    <button disabled>Return to vendor</button>
+    <button disabled>Reassign PO</button>
+    <button disabled>Add note</button>
+  </div>
+  <div class="footnote">Buttons are stubs in v1 — see plan v2.2 for the feedback loop wiring.</div>
+</body>
+</html>

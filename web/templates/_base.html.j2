@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Invoice Processing{% endblock %}</title>
+<style>
+  :root { color-scheme: light dark; --accent: #2563eb; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    margin: 0; min-height: 100vh;
+    color: #1a1a1a; background: #fafafa;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header.topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 32px; border-bottom: 1px solid #e5e7eb; background: #fff;
+    position: sticky; top: 0; z-index: 10;
+  }
+  header.topbar .brand {
+    font-weight: 700; font-size: 15px; letter-spacing: -0.01em;
+    color: inherit; text-decoration: none;
+  }
+  header.topbar .brand:hover { text-decoration: none; opacity: 0.85; }
+  header.topbar .brand .sub { color: #6b7280; font-weight: 400; margin-left: 8px; font-size: 13px; }
+  header.topbar nav a { margin-left: 16px; color: #374151; font-size: 13px; font-weight: 500; }
+  main { max-width: 1180px; margin: 24px auto; padding: 0 24px; }
+
+  h1 { margin: 0 0 4px 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  h2 { margin: 24px 0 8px 0; font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #6b7280; }
+
+  .btn {
+    display: inline-block; padding: 8px 14px; border-radius: 8px;
+    border: 1px solid transparent; font-size: 13px; font-weight: 500; cursor: pointer;
+  }
+  .btn-primary { background: var(--accent); color: white; }
+  .btn-primary:hover { background: #1d4ed8; text-decoration: none; }
+  .btn-secondary { background: #fff; color: #374151; border-color: #d1d5db; }
+  .btn-secondary:hover { background: #f9fafb; text-decoration: none; }
+
+  .badge {
+    display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px;
+    font-weight: 600; letter-spacing: 0.05em;
+  }
+  .badge.approve { background: #d1fae5; color: #065f46; }
+  .badge.review  { background: #fef3c7; color: #92400e; }
+  .badge.reject  { background: #fee2e2; color: #991b1b; }
+  .badge.pending { background: #e5e7eb; color: #374151; }
+  .badge.vision  { background: #dbeafe; color: #1e40af; margin-left: 6px; }
+
+  @media (prefers-color-scheme: dark) {
+    body { color: #e5e5e5; background: #0b0b0e; }
+    header.topbar { background: #111114; border-bottom-color: #232326; }
+    header.topbar .brand .sub { color: #9ca3af; }
+    header.topbar nav a { color: #d1d5db; }
+    .btn-secondary { background: #1a1a1c; color: #d1d5db; border-color: #3d3d42; }
+    .btn-secondary:hover { background: #232326; }
+    .badge.approve { background: #064e3b; color: #a7f3d0; }
+    .badge.review  { background: #78350f; color: #fde68a; }
+    .badge.reject  { background: #7f1d1d; color: #fecaca; }
+    .badge.pending { background: #1f2937; color: #d1d5db; }
+    .badge.vision  { background: #1e293b; color: #93c5fd; }
+  }
+  {% block styles %}{% endblock %}
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      Invoice Processing
+      <span class="sub">AP triage with explanation</span>
+    </a>
+    <nav>
+      <a href="/" id="navDashboard">Dashboard</a>
+      <button type="button" class="btn btn-primary" onclick="triggerUpload()">Upload invoice</button>
+    </nav>
+  </header>
+  <script>
+    // Hide "Dashboard" when already there — otherwise it looks like a broken button.
+    if (window.location.pathname === '/') {
+      const el = document.getElementById('navDashboard');
+      if (el) el.style.display = 'none';
+    }
+    // "Upload invoice" opens the file picker directly. If we're not on the
+    // dashboard, navigate home first — dashboard's onload will auto-open the
+    // picker via the ?upload=1 param.
+    function triggerUpload() {
+      const picker = document.getElementById('fileinput');
+      if (picker) { picker.click(); return; }
+      window.location.href = '/?upload=1';
+    }
+  </script>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

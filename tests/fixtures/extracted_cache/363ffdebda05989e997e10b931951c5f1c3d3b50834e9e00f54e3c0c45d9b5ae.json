@@ -1,0 +1,56 @@
+{
+  "invoice_number": "INV-QL-2026-052",
+  "invoice_date": "2026-08-10",
+  "due_date": null,
+  "vendor": {
+    "name": "Quill Ltd.",
+    "tax_id": "AAACQ9012D",
+    "address": null,
+    "bank_account": "SBIN0007890 / 30215678901234"
+  },
+  "currency": "INR",
+  "po_references": [
+    "PO-11000"
+  ],
+  "line_items": [
+    {
+      "description": "Printing paper, A4, 500 sheets",
+      "quantity": 25,
+      "unit_price": 800.0,
+      "line_total": 20000.0,
+      "tax_amount": null
+    },
+    {
+      "description": "Ink cartridges, black",
+      "quantity": 5,
+      "unit_price": 800.0,
+      "line_total": 4000.0,
+      "tax_amount": null
+    },
+    {
+      "description": "Shipping",
+      "quantity": 0.25,
+      "unit_price": 4000.0,
+      "line_total": 1000.0,
+      "tax_amount": null
+    }
+  ],
+  "subtotal": 25000.0,
+  "tax_total": 0.0,
+  "grand_total": 25000.0,
+  "payment_terms": null,
+  "source_quotes": {
+    "invoice_date": "2026-08-10",
+    "grand_total": "INR 25,000.00",
+    "subtotal": "INR 25,000.00",
+    "tax_total": "INR 0.00",
+    "vendor.name": "Quill Ltd.",
+    "invoice_number": "INV-QL-2026-052"
+  },
+  "field_confidence": {
+    "invoice_number": "HIGH",
+    "invoice_date": "HIGH",
+    "grand_total": "HIGH",
+    "vendor.name": "HIGH"
+  }
+}

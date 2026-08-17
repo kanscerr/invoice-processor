@@ -1,0 +1,68 @@
+{
+  "vendors": [
+    {
+      "vendor_id": "V-042",
+      "canonical_name": "Acme Corp",
+      "aliases": [
+        "Acme Corp Ltd.",
+        "Acme Corporation",
+        "ACME CORP LTD",
+        "Acme Corp Limited"
+      ],
+      "tax_id": "AAACA1234B",
+      "bank_account": "HDFC0001234 / 50100234567890",
+      "approved": true,
+      "default_currency": "INR"
+    },
+    {
+      "vendor_id": "V-101",
+      "canonical_name": "Globex Industries",
+      "aliases": [
+        "Globex Inc",
+        "Globex Industries Pvt Ltd",
+        "Globex"
+      ],
+      "tax_id": "AAACG5678C",
+      "bank_account": "ICIC0000456 / 00120100999123",
+      "approved": true,
+      "default_currency": "INR"
+    },
+    {
+      "vendor_id": "V-207",
+      "canonical_name": "Quill Ltd",
+      "aliases": [
+        "Quill Limited",
+        "Quill Ltd."
+      ],
+      "tax_id": "AAACQ9012D",
+      "bank_account": "SBIN0007890 / 30215678901234",
+      "approved": true,
+      "default_currency": "INR"
+    },
+    {
+      "vendor_id": "V-315",
+      "canonical_name": "Initech Solutions",
+      "aliases": [
+        "Initech",
+        "Initech Sol.",
+        "Initech Solutions Pvt"
+      ],
+      "tax_id": "AAACI3456E",
+      "bank_account": "AXIS0002345 / 91201800223456",
+      "approved": true,
+      "default_currency": "INR"
+    },
+    {
+      "vendor_id": "V-428",
+      "canonical_name": "Umbrella Trading",
+      "aliases": [
+        "Umbrella Trading Co.",
+        "Umbrella Trading Company"
+      ],
+      "tax_id": "AAACU7890F",
+      "bank_account": "KKBK0004567 / 45671234567890",
+      "approved": true,
+      "default_currency": "INR"
+    }
+  ]
+}
