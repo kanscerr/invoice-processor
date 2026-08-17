@@ -23,9 +23,9 @@ Design principle: **AI produces structured evidence; deterministic code makes th
 To see the LLM extract in real time (adds ~1–3 s of visible latency to the Extract stage during upload), export a key **before** running Step 3:
 
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...      # default provider
+export OPENAI_API_KEY=sk-...       # default provider
 # — or —
-export OPENAI_API_KEY=sk-...             # then set llm.provider="openai" in data/config.json
+export ANTHROPIC_API_KEY=sk-ant-...       # then set llm.provider="anthropic" in data/config.json
 ```
 
 Both providers are supported out of the box. See **LLM provider setup** further down for account-creation steps and cost expectations (roughly $0.02–0.05 per invoice — a few dollars of free credit lasts a long time).
